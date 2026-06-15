@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery - RIC Ramana Iyyanar Chemicals</title>
+    <meta name="description" content="View photos of RIC Ramana Iyyanar Chemicals. Explore our Mettur Dam manufacturing facilities, crystallization bays, quality labs, and shipping warehouses.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 4.7 -->
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Lightbox modal styling */
+        .lightbox-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 2000;
+            padding: 20px;
+        }
+        .lightbox-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .lightbox-modal.show .lightbox-content {
+            transform: scale(1);
+        }
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            display: block;
+        }
+        .lightbox-caption {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            padding: 16px 24px;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .lightbox-close:hover {
+            color: var(--secondary);
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Contact Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-info">
+                <a href="mailto:ramanaiyychemicals@gmail.com" id="top-email-link">
+                    <i class="fa fa-envelope" aria-hidden="true"></i> ramanaiyychemicals@gmail.com
+                </a>
+                <a href="tel:+919925070505" id="top-phone-link">
+                    <i class="fa fa-phone" aria-hidden="true"></i> +91 99250 70505
+                </a>
+            </div>
+            <div class="top-social">
+                <a href="#" class="social-fb" id="top-social-fb"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+                <a href="#" class="social-tw" id="top-social-tw"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+                <a href="#" class="social-gp" id="top-social-gp"><i class="fa fa-google-plus" aria-hidden="true"></i></a>
+                <a href="#" class="social-li" id="top-social-li"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="main-header" id="site-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" id="header-logo-link">
+                    <img src="images/weblogo.png" alt="RIC Ramana Iyyanar Chemicals Logo">
+                </a>
+            </div>
+            
+            <button class="mobile-nav-toggle" id="menu-toggle-btn" aria-label="Toggle Navigation">
+                <i class="fa fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <div class="nav-outer" id="nav-wrapper">
+                <nav>
+                    <ul class="navigation">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link" id="nav-home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" id="nav-about">About Us <i class="fa fa-caret-down" aria-hidden="true"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="history.html" class="dropdown-link" id="nav-history">History</a></li>
+                                <li><a href="infrastructure.html" class="dropdown-link" id="nav-infra">Infrastructure</a></li>
+                                <li><a href="mission-vision.html" class="dropdown-link" id="nav-mv">Mission & Vision</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" id="nav-qa">Quality Assurance <i class="fa fa-caret-down" aria-hidden="true"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="certification.html" class="dropdown-link" id="nav-cert">Certification & Accreditation</a></li>
+                                <li><a href="health-safety.html" class="dropdown-link" id="nav-hs">Health & Safety</a></li>
+                                <li><a href="quality-policy.html" class="dropdown-link" id="nav-qp">Quality Policy</a></li>
+                                <li><a href="sustainability.html" class="dropdown-link" id="nav-sustain">Environment & Sustainability</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="product-magnesium-sulphate.html" class="nav-link" id="nav-products">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="gallery.html" class="nav-link" id="nav-gallery">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="contact.html" class="nav-link" id="nav-contact">Contact Us</a>
+                        </li>
+                    </ul>
+                </nav>
+                <a href="contact.html" class="btn header-btn" id="nav-enquire">Get In Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title Header -->
+    <section class="page-title" style="background-image: url('images/banner3.jpg');" id="gallery-page-header">
+        <div class="container">
+            <h1>Photo Gallery</h1>
+            <div class="bread-crumb">
+                <a href="index.html">Home</a> <span>/</span> <a href="#" class="current">Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inner Content Section -->
+    <section class="py-section" id="gallery-content-section">
+        <div class="container">
+            <div class="sec-title">
+                <h2>Our Operations Gallery</h2>
+                <p>Visualizing our manufacturing systems, laboratories, logistics networks, and chemical stockpiles</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item reveal-scale delay-1" data-caption="Manufacturing Unit Site Overview" data-src="images/hm_1.jpg">
+                    <img src="images/hm_1.jpg" alt="Manufacturing Plant Overview">
+                    <div class="gallery-overlay">
+                        <i class="fa fa-search-plus" aria-hidden="true"></i>
+                        <h4>Plant Site View</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item reveal-scale delay-2" data-caption="Corporate Infrastructure & Silos" data-src="images/infrastructure.png">
+                    <img src="images/infrastructure.png" alt="Corporate Silos Infrastructure">
+                    <div class="gallery-overlay">
+                        <i class="fa fa-search-plus" aria-hidden="true"></i>
+                        <h4>Production Silos</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item reveal-scale delay-3" data-caption="Magnesium Sulphate Product Storage" data-src="images/product1.png">
+                    <img src="images/product1.png" alt="Product Bags Warehouse">
+                    <div class="gallery-overlay">
+                        <i class="fa fa-search-plus" aria-hidden="true"></i>
+                        <h4>MgSO₄ Product Bags</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item reveal-scale delay-4" data-caption="Calcination Plant Grinding Units" data-src="images/magnesium_oxide.jpg">
+                    <img src="images/magnesium_oxide.jpg" alt="MgO Kilns Operations">
+                    <div class="gallery-overlay">
+                        <i class="fa fa-search-plus" aria-hidden="true"></i>
+                        <h4>Magnesium Oxide Processing</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item reveal-scale delay-5" data-caption="Crystallization Tanks & Cooling Channels" data-src="images/magnesium_sulphate_crystallization.jpg">
+                    <img src="images/magnesium_sulphate_crystallization.jpg" alt="MgSO4 Cooling Pools">
+                    <div class="gallery-overlay">
+                        <i class="fa fa-search-plus" aria-hidden="true"></i>
+                        <h4>MgSO₄ Crystallization Units</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item reveal-scale delay-1" data-caption="Logistics & Environmental Site Protection" data-src="images/sustainability.jpg">
+                    <img src="images/sustainability.jpg" alt="Logistics Center Operations">
+                    <div class="gallery-overlay">
+                        <i class="fa fa-search-plus" aria-hidden="true"></i>
+                        <h4>Green Logistics Hub</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightbox-modal">
+        <button class="lightbox-close" id="lightbox-close-btn" aria-label="Close Lightbox"><i class="fa fa-times" aria-hidden="true"></i></button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Footer Split Section -->
+    <footer class="footer-split-section" id="site-footer">
+        <div class="container">
+            <!-- Upper Grid: Contact Card Widget & Message Form -->
+            <div class="footer-upper-grid">
+                <!-- Left Widget -->
+                <div class="footer-contact-widget-card reveal-left">
+                    <h3>Get in Touch</h3>
+                    <p>We are here to help you! Contact our team for technical analysis, custom bulk sizing quotes, or product sample deliveries.</p>
+                    
+                    <div class="footer-contact-widget-details">
+                        <div class="footer-contact-widget-item">
+                            <div class="footer-contact-widget-icon"><i class="fa fa-phone" aria-hidden="true"></i></div>
+                            <div class="footer-contact-widget-text">
+                                <h5>Contact Phone</h5>
+                                <p>+91 99250 70505</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-widget-item">
+                            <div class="footer-contact-widget-icon"><i class="fa fa-envelope" aria-hidden="true"></i></div>
+                            <div class="footer-contact-widget-text">
+                                <h5>Email Address</h5>
+                                <p><a href="mailto:ramanaiyychemicals@gmail.com">ramanaiyychemicals@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/919925070505" class="footer-contact-widget-whatsapp" target="_blank">
+                        <i class="fa fa-whatsapp" aria-hidden="true"></i> Chat on Whatsapp
+                    </a>
+                </div>
+                
+                <!-- Right Form -->
+                <div class="footer-form-widget-panel reveal-right">
+                    <h3>Send Us a Message</h3>
+                    <p>Have an inquiry about specifications or distribution partnerships? Send us your message and we will respond within 24 business hours.</p>
+                    <form id="contact-form">
+                        <div class="footer-widget-form">
+                            <input type="text" id="form-name" placeholder="Your Name" class="footer-widget-control" required>
+                            <input type="email" id="form-email" placeholder="Your Email" class="footer-widget-control" required>
+                            <input type="tel" id="form-phone" placeholder="Your Phone" class="footer-widget-control" required>
+                            <input type="text" id="form-product" placeholder="Subject" class="footer-widget-control" required>
+                            <textarea id="form-message" placeholder="Your Message" class="footer-widget-control full-width" required></textarea>
+                            <button type="submit" class="btn btn-primary btn-send-widget-message full-width"><i class="fa fa-paper-plane" aria-hidden="true"></i> Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Lower Footer: 4 Columns -->
+            <div class="footer-lower-grid reveal-scale">
+                <!-- Info Col -->
+                <div class="footer-lower-col">
+                    <img src="images/weblogo.png" alt="RIC Ramana Iyyanar Chemicals Logo" class="footer-logo">
+                    <p>RIC Ramana Iyyanar Chemicals is an ISO-certified leader in producing premium Magnesium Sulphate and calcined Magnesium Oxide. Since 1992, we have focused on ethical business, constant learning, and customer-first solutions.</p>
+                </div>
+                <!-- Links Col -->
+                <div class="footer-lower-col">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="index.html"><i class="fa fa-angle-right" aria-hidden="true"></i> Home</a>
+                        <a href="history.html"><i class="fa fa-angle-right" aria-hidden="true"></i> History</a>
+                        <a href="infrastructure.html"><i class="fa fa-angle-right" aria-hidden="true"></i> Infrastructure</a>
+                        <a href="contact.html"><i class="fa fa-angle-right" aria-hidden="true"></i> Contact Us</a>
+                    </div>
+                </div>
+                <!-- Products Col -->
+                <div class="footer-lower-col">
+                    <h4>Products</h4>
+                    <div class="footer-links-list">
+                        <a href="product-magnesium-sulphate.html"><i class="fa fa-angle-right" aria-hidden="true"></i> Magnesium Sulphate</a>
+                    </div>
+                </div>
+                <!-- Certification Badges Col -->
+                <div class="footer-lower-col">
+                    <h4>Certifications</h4>
+                    <p>Our systems are audited and certified to meet the highest chemical industry standards.</p>
+                    <div class="footer-certifications-badges">
+                        <img src="images/quality.png" alt="Quality Certificate">
+                        </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Bar -->
+        <div class="footer-bottom-bar">
+            <div class="container">
+                <p>© 2026 RIC Ramana Iyyanar Chemicals, All Rights Reserved.</p>
+                <div class="footer-design-tag">Designed with <i class="fa fa-heart" aria-hidden="true"></i> for Excellence</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scroll-to-top-btn" aria-label="Scroll to Top">
+        <i class="fa fa-long-arrow-up" aria-hidden="true"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Custom Lightbox Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close-btn');
+
+            if (galleryItems.length > 0 && lightbox) {
+                galleryItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        const src = item.getAttribute('data-src');
+                        const caption = item.getAttribute('data-caption');
+                        
+                        lightboxImg.src = src;
+                        lightboxCaption.textContent = caption;
+                        lightbox.classList.add('show');
+                    });
+                });
+
+                const closeLightbox = () => {
+                    lightbox.classList.remove('show');
+                    setTimeout(() => {
+                        lightboxImg.src = '';
+                        lightboxCaption.textContent = '';
+                    }, 300);
+                };
+
+                lightboxClose.addEventListener('click', closeLightbox);
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+                
+                // Keyboard ESC close
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && lightbox.classList.contains('show')) closeLightbox();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
